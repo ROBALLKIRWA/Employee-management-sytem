@@ -25,11 +25,20 @@ A Python/Flask employee records application with an optional Windows desktop she
 2. Double-click `run_web.bat`.
 3. Open `http://127.0.0.1:5000` if it does not open automatically.
 
-## Run as a desktop application
-1. Double-click `run_desktop.bat`.
+## Run as a desktop application from source
+1. Double-click `run_desktop.bat` (requires Python and an internet connection the first time).
 2. The application opens in its own desktop window using PyWebView.
 
-Both modes use the same local SQLite database file: `employee_records.db`.
+## Build a Windows desktop application (.exe)
+1. Stop any running copy and back up `employee_records.db` and the `uploads` folder.
+2. Double-click `build_windows.bat` on Windows.
+3. When it finishes, open `build_output\dist\EmployeeManagementSystem`.
+4. Double-click `EmployeeManagementSystem.exe`.
+5. Keep the entire `EmployeeManagementSystem` folder together; do not move only the EXE.
+
+The build copies the current database and uploaded files into the output folder. After you begin using the EXE, its active data is stored beside the EXE in `employee_records.db` and `uploads`. Back up both. Do not run the source/web version and EXE version at the same time because they use separate database copies. See `README_DESKTOP_UPGRADE.txt` for full instructions.
+
+Both source modes use the local SQLite database file: `employee_records.db`.
 
 ## First login
 - Username: `admin`

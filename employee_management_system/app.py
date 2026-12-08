@@ -6,7 +6,7 @@ from flask import Flask, request, redirect, url_for, session, flash, render_temp
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
-APP_DIR = os.path.dirname(os.path.abspath(__file__))
+APP_DIR = (os.path.dirname(os.path.abspath(__import__("sys").executable)) if getattr(__import__("sys"), "frozen", False) else os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(APP_DIR, "employee_records.db")
 UPLOAD_DIR = os.path.join(APP_DIR, "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
